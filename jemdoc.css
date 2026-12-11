@@ -365,3 +365,48 @@ table.imgtable, table.imgtable td {
     border: none;
     text-align: left;
 }
+
+/* ---------- Mobile / small screens ---------- */
+img { max-width: 100%; }
+
+@media screen and (max-width: 700px) {
+    body { font-size: 16px; }
+
+    /* Stack the page: menu on top, content below */
+    table#tlayout, table#tlayout > tbody, table#tlayout > tbody > tr,
+    table#tlayout > tr, #layout-menu, #layout-content {
+        display: block;
+        width: auto;
+    }
+
+    /* Menu becomes a horizontal bar */
+    #layout-menu {
+        white-space: normal;
+        font-size: 105%;
+        padding: 0.4em 0.6em;
+        text-align: center;
+    }
+    div.menu-category { display: none; }
+    div.menu-item {
+        display: inline-block;
+        padding: 0.2em 0.5em;
+        text-indent: 0;
+    }
+    #layout-menu a { margin-left: 0; }
+
+    #layout-content { padding-left: 0.8em; padding-right: 0.8em; }
+    h1 { font-size: 140%; }
+
+    /* Photo above the text */
+    table.imgtable, table.imgtable > tbody, table.imgtable > tbody > tr,
+    table.imgtable tr, table.imgtable td {
+        display: block;
+        width: auto;
+        padding-left: 0;
+    }
+    table.imgtable img { height: auto !important; width: 140px; }
+
+    /* Keep long titles and DOIs from overflowing */
+    #layout-content p, #layout-content li { overflow-wrap: anywhere; }
+    ul { padding-left: 1.2em; }
+}
